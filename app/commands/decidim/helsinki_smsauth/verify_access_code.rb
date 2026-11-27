@@ -79,7 +79,10 @@ module Decidim
       def access_code_instance(code)
         digest = "#{code}-#{Rails.application.config.secret_key_base}"
         code_hash = Digest::MD5.hexdigest(digest)
+        # No scope for organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         ::Decidim::HelsinkiSmsauth::SigninCode.find_by(code_hash:)
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
 
       def destroy_access_code!

@@ -320,7 +320,10 @@ module Decidim
       end
 
       def find_authorization(user)
+        # User scopes organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         Decidim::Authorization.find_or_initialize_by(
+          # rubocop:enable Decidim/OrganizationScopedFinder
           user:,
           name: "helsinki_smsauth_id"
         )
